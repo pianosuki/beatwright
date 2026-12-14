@@ -50,6 +50,9 @@ docs = [
     "mkdocs-material>=9.6,<10",
 ]
 
+[project.scripts]
+beatwright = "beatwright.cli:main"
+
 [project.urls]
 Homepage = "https://github.com/pianosuki/beatwright"
 Repository = "https://github.com/pianosuki/beatwright"
@@ -90,6 +93,15 @@ artifacts = [
     "src/beatwright/lyrics/web/lyrics-insert.js",
     "src/beatwright/lyrics/web/lyrics-tracks.js",
 ]
+
+[tool.hatch.build.targets.wheel.force-include]
+"docs/guides" = "beatwright/docs/guides"
+"docs/agents" = "beatwright/docs/agents"
+"docs/reference" = "beatwright/docs/reference"
+"docs/guides/python-builds.md" = "beatwright/docs/python-builds.md"
+"docs/guides/install.md" = "beatwright/docs/install.md"
+"docs/guides/first-scene.md" = "beatwright/docs/first-scene.md"
+"docs/guides/beatmap-phrase.md" = "beatwright/docs/beatmap-phrase.md"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

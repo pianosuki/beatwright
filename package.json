@@ -14,6 +14,7 @@
     "typescript": "7.0.2"
   },
   "scripts": {
+    "check-browser": "node tools/check-code-preview.cjs && node tools/check-lyrics-editor.cjs",
     "build": "tsc && tsc -p tsconfig.worker.json && tsc -p tsconfig.lyrics.json",
     "check-types": "tsc --noEmit && tsc -p tsconfig.worker.json --noEmit && tsc -p tsconfig.lyrics.json --noEmit && tsc -p tsconfig.shared.json",
     "test": "node --test tools/check-shared-scene.mjs tools/check-reference-paint-boundary.mjs"

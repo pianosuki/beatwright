@@ -1,0 +1,16 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "src/beatwright/lyrics/web"
+  },
+  "include": [
+    "web/lyrics.ts",
+    "web/lyrics-dom.ts",
+    "web/lyrics-types.ts",
+    "web/lyrics-retime.ts",
+    "web/lyrics-align.ts",
+    "web/lyrics-insert.ts",
+    "web/lyrics-tracks.ts"
+  ],
+  "exclude": []
+}

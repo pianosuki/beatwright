@@ -67,9 +67,29 @@ beatwright-engine = { path = "packages/beatwright-engine" }
 path = "Cargo.toml"
 pattern = '(?ms)^\[workspace\.package\]\s*$.*?^version = "(?P<version>[^"]+)"'
 
+[tool.hatch.build.hooks.custom]
+path = "hatch_build.py"
+
 [tool.hatch.build.targets.wheel]
 packages = ["src/beatwright"]
 exclude = ["src/beatwright/engine", "**/__pycache__", "*.so"]
+artifacts = [
+    "src/beatwright/preview/web/preview.js",
+    "src/beatwright/preview/web/grid.js",
+    "src/beatwright/preview/web/input.js",
+    "src/beatwright/preview/web/transport.js",
+    "src/beatwright/preview/web/playback.js",
+    "src/beatwright/preview/web/owned-worker.mjs",
+    "src/beatwright/lyrics/web/grid.js",
+    "src/beatwright/lyrics/web/input.js",
+    "src/beatwright/lyrics/web/transport.js",
+    "src/beatwright/lyrics/web/lyrics.js",
+    "src/beatwright/lyrics/web/lyrics-dom.js",
+    "src/beatwright/lyrics/web/lyrics-retime.js",
+    "src/beatwright/lyrics/web/lyrics-align.js",
+    "src/beatwright/lyrics/web/lyrics-insert.js",
+    "src/beatwright/lyrics/web/lyrics-tracks.js",
+]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

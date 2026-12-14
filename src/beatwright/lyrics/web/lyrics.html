@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Beatwright Lyrics</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/lyrics/tokens.css" />
+    <link rel="stylesheet" href="/lyrics/grid.css" />
+    <link rel="stylesheet" href="/lyrics/transport.css" />
+    <link rel="stylesheet" href="/lyrics/app-header.css" />
+    <link rel="stylesheet" href="/lyrics/lyrics.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="brand">
+        <h1>Beatwright</h1>
+        <span class="mode">Lyrics</span
+        ><span id="project-name">Opening project…</span>
+      </div>
+      <div class="header-status">
+        <span id="save-status">Loading…</span>
+        <span
+          id="save-announcer"
+          class="sr-only"
+          role="status"
+          aria-live="polite"
+        ></span>
+        <span id="timeline-badge" class="badge" hidden></span>
+        <button id="issues-button" class="ghost" type="button" hidden>
+          Issues <span id="issue-count">0</span>
+        </button>
+      </div>
+      <div class="header-actions">
+        <button
+          id="next-flag"
+          title="Select the next flagged cue (F)"
+          aria-keyshortcuts="F"
+          class="ghost"
+          type="button"
+          hidden
+        ></button>
+        <button id="import-button" class="ghost" type="button">Import</button>
+        <button id="undo" class="ghost" type="button" disabled>
+          Undo
+          <span class="history-count">(<span id="undo-count">0</span>)</span>
+        </button>
+        <button id="redo" class="ghost" type="button" disabled>
+          Redo
+          <span class="history-count">(<span id="redo-count">0</span>)</span>
+        </button>
+        <button id="help-button" class="ghost" type="button">Help</button>
+      </div>
+    </header>
+
+    <div id="banners" class="banners" aria-live="polite"></div>
+
+    <main>
+      <section id="stage" class="stage" aria-label="Lyric stage">
+        <div id="stage-rows" class="stage-rows"></div>
+        <div id="stage-hint" class="stage-hint" hidden></div>
+      </section>
+
+      <section class="timeline-panel" aria-label="Cue timeline">
+        <div id="transport"></div>
+        <div
+          id="timeline"
+          class="timeline"
+          role="group"
+          tabindex="0"
+          aria-label="Cue timeline"
+          aria-describedby="timeline-help"
+        >
+          <div
+            id="timeline-content"
+            class="timeline-content"
+            role="presentation"
+          >
+            <div id="ruler" class="ruler" aria-hidden="true"></div>
+            <canvas id="waveform" class="waveform" aria-hidden="true"></canvas>
+            <div id="lanes" class="lanes"></div>
+          </div>
+          <div id="waveform-status" class="waveform-status" hidden>
+            Loading waveform…
+          </div>
+          <div class="playhead" aria-hidden="true"></div>
+          <div id="marquee" class="marquee" hidden></div>
+        </div>
+        <output
+          id="selection-announcer"
+          class="sr-only"
+          aria-live="polite"
+        ></output>
+        <p id="timeline-help" class="sr-only">
+          Drag either edge to resize a cue. Ctrl-click to toggle cues.
+          Shift-click to select a range. Drag from empty space to select cues.
+          Drag a selected cue to move the selection. Scroll or use Left and
+          Right to scrub. Space plays or pauses.
+        </p>
+      </section>
+
+      <section id="lower" class="lower" aria-label="Lyrics workspace">
+        <aside class="tracks" id="tracks" aria-label="Tracks">
+          <div class="panel-head">
+            <button
+              id="tracks-toggle"
+              type="button"
+              aria-expanded="true"
+              aria-controls="tracks-list"
+              class="flat"
+            >
+              <svg aria-hidden="true" viewBox="0 0 20 20">
+                <rect x="2" y="3" width="16" height="14" rx="2" />
+                <path d="M8 3v14" />
+              </svg>
+              <span>Tracks</span>
+            </button>
+            <button
+              id="track-add"
+              disabled
+              class="flat"
+              aria-label="Add track"
+              title="Add track"
+              type="button"
+            >
+              <svg aria-hidden="true" viewBox="0 0 20 20">
+                <path d="M10 3v14M3 10h14" />
+              </svg>
+            </button>
+          </div>
+          <div id="tracks-list"></div>
+        </aside>
+        <nav class="lines" aria-label="Lyric lines">
+          <div class="panel-head">
+            <h2>Lyrics</h2>
+            <span id="line-count"></span>
+            <button type="button" id="retime-lines" class="flat" hidden>
+              Retime lines…
+            </button>
+            <button id="line-delete" class="flat" type="button" hidden>
+              Delete line
+            </button>
+            <button id="line-add" class="flat" type="button" disabled>
+              Add line
+            </button>
+          </div>
+          <div id="line-list" class="line-list"></div>
+        </nav>
+        <form
+          id="inspector"
+          class="inspector"
+          aria-label="Cue inspector"
+          autocomplete="off"
+        >
+          <div class="panel-head">
+            <h2>Cue properties</h2>
+            <span id="inspector-track"></span>
+            <label class="check" id="review-toggle" hidden
+              ><input
+                id="word-reviewed"
+                title="Press R to mark reviewed and jump to the next flag"
+                type="checkbox"
+              />Reviewed</label
+            >
+          </div>
+          <div class="property-scroll" id="property-scroll">
+            <p id="inspector-empty" class="empty">
+              Select a word in the lyrics or timeline.
+            </p>
+            <div id="inspector-body" hidden>
+              <p id="review-reason" hidden></p>
+              <div
+                class="word-tools"
+                role="group"
+                aria-label="Adjust word timing"
+              >
+                <button
+                  type="button"
+                  id="hear-word"
+                  class="ghost"
+                  title="Replay this word with a little context (P)"
+                  aria-keyshortcuts="P"
+                >
+                  ▶ Word
+                </button>
+                <button
+                  type="button"
+                  id="word-here"
+                  class="ghost"
+                  title="Snap the word to the nearest grid point at the playhead (T)"
+                  aria-keyshortcuts="T"
+                >
+                  Snap to playhead
+                </button>
+              </div>
+              <label class="wide"
+                >Text
+                <input
+                  id="word-text"
+                  type="text"
+                  spellcheck="false"
+                  maxlength="1024"
+              /></label>
+              <div class="field-row">
+                <label
+                  >Onset (ms) <input id="word-onset" type="number" step="1"
+                /></label>
+                <label
+                  >Release (ms) <input id="word-release" type="number" step="1"
+                /></label>
+              </div>
+              <div class="field-row three">
+                <label
+                  >Lead in <input id="lead-in" type="text" inputmode="decimal"
+                /></label>
+                <label
+                  >Lead out
+                  <input id="lead-out" type="text" inputmode="decimal"
+                /></label>
+                <label
+                  >Unit
+                  <select id="lead-unit">
+                    <option value="ms">ms</option>
+                    <option value="beats">beats</option>
+                  </select></label
+                >
+              </div>
+              <div class="actions">
+                <button id="cue-add" type="button">Add cue</button>
+                <button id="split" type="button">Split</button>
+                <button id="delete" class="danger" type="button">
+                  Delete cue
+                </button>
+              </div>
+              <p id="inspector-status" role="status" aria-live="polite"></p>
+            </div>
+            <div id="multi-panel" hidden>
+              <div class="inspector-head">
+                <span id="multi-count"></span><span id="multi-range"></span>
+              </div>
+              <div id="merge-editor">
+                <label
+                  >Merged text<input
+                    id="merge-text"
+                    type="text"
+                    maxlength="1024"
+                    autocomplete="off"
+                    spellcheck="false"
+                /></label>
+                <button
+                  id="merge"
+                  class="ghost"
+                  type="button"
+                  aria-keyshortcuts="M"
+                >
+                  Merge
+                </button>
+              </div>
+              <div class="group-shift">
+                <label
+                  >Offset (ms)<input
+                    id="group-offset"
+                    type="number"
+                    step="1"
+                    value="0"
+                /></label>
+                <button id="group-apply" class="ghost" type="button">
+                  Apply offset
+                </button>
+              </div>
+              <div class="actions">
+                <button id="group-delete" class="danger" type="button">
+                  Delete selected cues
+                </button>
+              </div>
+              <p id="multi-status" role="status" aria-live="polite"></p>
+            </div>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <div
+      id="track-actions"
+      popover="auto"
+      role="group"
+      aria-label="Track actions"
+    >
+      <button type="button" data-action="edit">Edit track…</button>
+      <button type="button" data-action="up">Move up</button>
+      <button type="button" data-action="down">Move down</button>
+      <button type="button" data-action="delete" class="danger">
+        Delete track…
+      </button>
+    </div>
+    <dialog id="edit-lyrics" aria-labelledby="edit-lyrics-title">
+      <form id="lyric-form" autocomplete="off">
+        <h2 id="edit-lyrics-title">Add line</h2>
+        <div id="new-line-fields">
+          <label>Track<select id="line-track"></select></label>
+          <label
+            >Start (ms)<input
+              id="line-start"
+              type="number"
+              min="0"
+              max="86400000"
+              step="1"
+          /></label>
+          <div class="start-options">
+            <button type="button" id="start-playhead" class="ghost">
+              Playhead</button
+            ><button type="button" id="start-after" class="ghost">
+              After selected line
+            </button>
+          </div>
+          <label
+            >Split into<select id="line-split">
+              <option value="whitespace">Words separated by spaces</option>
+              <option value="character">Characters</option>
+            </select></label
+          >
+        </div>
+        <label id="new-cue-fields"
+          >Position<select id="cue-position">
+            <option value="after">After selected cue</option>
+            <option value="before">Before selected cue</option>
+            <option value="end">Take the end of the selected cue</option>
+            <option value="start">Take the start of the selected cue</option>
+          </select></label
+        >
+        <label id="lyric-text-label"
+          ><span id="lyric-label">Lyrics</span
+          ><input type="text" id="lyric-text" maxlength="1024" required
+        /></label>
+        <p id="lyric-note" class="muted"></p>
+        <p id="lyric-error" role="alert"></p>
+        <div class="actions">
+          <button class="ghost" type="button" id="lyric-cancel">Cancel</button>
+          <button class="ghost" type="submit" id="lyric-apply">Add line</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="tracks-dialog" aria-labelledby="tracks-title">
+      <h2 id="tracks-title">Edit track</h2>
+      <form id="track-edit" hidden>
+        <label
+          >Name<input
+            id="track-name"
+            required
+            maxlength="80"
+            autocomplete="off"
+        /></label>
+        <div class="track-fields">
+          <label
+            >Role<select id="track-role">
+              <option value="lead">Lead</option>
+              <option value="harmony">Harmony</option>
+              <option value="duet">Duet</option>
+              <option value="choir">Choir</option>
+              <option value="other">Other</option>
+            </select></label
+          >
+          <label
+            >Language (optional)<input
+              id="track-language"
+              placeholder="en, ja, pt-BR"
+              autocomplete="off"
+          /></label>
+        </div>
+        <div class="actions">
+          <button class="ghost" type="button" id="track-edit-cancel">
+            Cancel
+          </button>
+          <button class="ghost" type="submit" id="track-save">Save</button>
+        </div>
+      </form>
+      <div id="track-removal" hidden>
+        <p id="track-warning"></p>
+        <div class="actions">
+          <button type="button" class="ghost" id="track-keep">Cancel</button>
+          <button type="button" class="ghost danger" id="track-delete">
+            Delete track
+          </button>
+        </div>
+      </div>
+      <p class="muted" id="tracks-status" role="status"></p>
+    </dialog>
+    <dialog id="import-dialog" aria-labelledby="import-title">
+      <form id="import-form">
+        <h2 id="import-title">Import lyrics</h2>
+        <label
+          >Source
+          <select id="import-kind">
+            <option value="text">Paste lyrics</option>
+            <option value="timing">Timing file (JSON)</option>
+            <option id="import-alignment" value="auto" hidden disabled>
+              Auto-time
+            </option>
+          </select>
+        </label>
+        <div id="import-track-options">
+          <label
+            >Track
+            <select id="import-track"></select>
+          </label>
+        </div>
+        <p id="import-target-hint" class="muted" aria-live="polite" hidden></p>
+        <div id="timing-options" hidden>
+          <label
+            >Beatwright timing file
+            <input
+              type="file"
+              id="timing-file"
+              accept=".json,application/json"
+            />
+          </label>
+          <p class="muted">
+            Automatic timing requires a quantized song. Check the tempo and beat
+            offset first.
+          </p>
+        </div>
+        <div id="text-options">
+          <label
+            >Anchor (ms)
+            <input id="import-anchor" type="number" step="1" value="0" />
+          </label>
+          <button id="import-anchor-playhead" class="ghost" type="button">
+            Use playhead
+          </button>
+          <fieldset>
+            <legend>Split lines into</legend>
+            <label class="check"
+              ><input
+                type="radio"
+                name="split-mode"
+                value="whitespace"
+                checked
+              />
+              Words</label
+            >
+            <label class="check"
+              ><input type="radio" name="split-mode" value="character" />
+              Characters</label
+            >
+          </fieldset>
+          <label class="wide"
+            >Lyrics
+            <textarea id="import-text" rows="8" spellcheck="false"></textarea>
+          </label>
+        </div>
+        <div id="alignment-options" hidden>
+          <label
+            >Language
+            <select
+              id="alignment-language"
+              aria-describedby="alignment-sustains"
+            >
+              <option value="en">English</option>
+              <option value="ja">Japanese</option>
+              <option value="pt-BR">Portuguese (Brazil)</option>
+            </select>
+          </label>
+          <p id="alignment-sustains" class="muted"></p>
+          <label
+            >Load UTF-8 text
+            <input id="alignment-file" type="file" accept=".txt,text/plain" />
+          </label>
+          <label
+            >Lyric sheet
+            <textarea
+              id="alignment-text"
+              rows="5"
+              spellcheck="false"
+              placeholder="One sung phrase per line, including repeats. Up to 5,000 characters."
+            ></textarea>
+          </label>
+          <p id="alignment-grid" class="muted"></p>
+          <p class="muted">
+            Check the song’s tempo and beat offset before starting.
+          </p>
+          <div class="alignment-downloads">
+            <p id="alignment-setup" role="status"></p>
+            <ul id="alignment-sources" hidden></ul>
+            <button id="alignment-retry" class="ghost" type="button" hidden>
+              Check downloads again
+            </button>
+            <div id="alignment-consent-row" hidden>
+              <label class="check"
+                ><input id="alignment-consent" type="checkbox" /> Allow
+                downloads and setup</label
+              >
+            </div>
+          </div>
+          <progress
+            id="alignment-progress"
+            aria-label="Auto-timing progress"
+            hidden
+          ></progress>
+          <p id="alignment-status" role="status"></p>
+          <div class="actions">
+            <button id="alignment-cancel" class="ghost" type="button">
+              Close
+            </button>
+            <button id="alignment-action" type="button" disabled>
+              Start auto-timing
+            </button>
+          </div>
+        </div>
+        <div id="import-manual-footer">
+          <p id="import-count" class="muted"></p>
+          <p id="import-status" role="status" aria-live="polite"></p>
+          <div class="actions">
+            <button id="import-cancel" class="ghost" type="button">
+              Cancel
+            </button>
+            <button id="import-submit" type="submit">Import</button>
+          </div>
+        </div>
+      </form>
+    </dialog>
+
+    <audio id="audio" preload="metadata" hidden></audio>
+    <dialog id="retime-dialog" aria-labelledby="retime-title">
+      <h2 id="retime-title">Retime lines</h2>
+      <div class="field-row">
+        <label
+          >First line
+          <select id="retime-first"></select
+        ></label>
+        <label
+          >Last line
+          <select id="retime-last"></select
+        ></label>
+        <label
+          >Audio starts at <input id="retime-start" spellcheck="false"
+        /></label>
+        <label
+          >Audio ends at <input id="retime-end" spellcheck="false"
+        /></label>
+      </div>
+      <label class="wide"
+        >Lyrics
+        <textarea
+          id="retime-text"
+          rows="3"
+          maxlength="5000"
+          spellcheck="false"
+          aria-describedby="retime-hint"
+        ></textarea>
+      </label>
+      <div class="retime-row">
+        <span id="retime-hint" class="muted"
+          >One line per phrase. Put a space between cues.</span
+        >
+        <button id="retime-fit" type="button" class="ghost" hidden>
+          Use full gap
+        </button>
+        <button id="retime-reset" type="button" class="ghost">Reset</button>
+      </div>
+      <div class="actions">
+        <button id="retime-listen" type="button" class="ghost">▶ Listen</button>
+        <button id="retime-try" type="button" class="ghost">
+          Preview timing
+        </button>
+        <label class="check" id="retime-compare" hidden
+          ><input id="retime-original" type="checkbox" /> Show saved
+          timing</label
+        >
+      </div>
+      <div id="retime-cues" aria-label="Audition words" role="group"></div>
+      <p id="retime-status" role="status"></p>
+      <div class="actions">
+        <button type="button" class="ghost" id="retime-close">Cancel</button>
+        <button type="button" id="retime-apply" disabled>Apply timing</button>
+      </div>
+      <audio id="retime-audio" preload="none"></audio>
+    </dialog>
+
+    <dialog id="issues-dialog" aria-labelledby="issues-title">
+      <h2 id="issues-title">Validation issues</h2>
+      <div id="issues-list" class="issues-list"></div>
+      <div class="actions">
+        <button id="issues-close" class="ghost" type="button">Close</button>
+      </div>
+    </dialog>
+
+    <dialog id="help-dialog" aria-labelledby="help-title">
+      <h2 id="help-title">Editor shortcuts</h2>
+      <dl class="keys">
+        <dt>Space</dt>
+        <dd>Play or pause</dd>
+        <dt>F / R</dt>
+        <dd>Next flag / mark this word reviewed and go to the next flag</dd>
+        <dt>P</dt>
+        <dd>Replay the selected word with half a second on either side</dd>
+        <dt>T</dt>
+        <dd>Snap the selected word to the grid at the playhead</dd>
+        <dt>Up / Down</dt>
+        <dd>
+          Select the previous or next cue. Hold Shift to extend the selection.
+        </dd>
+        <dt>Left / Right</dt>
+        <dd>Scrub one subdivision. Hold Shift to scrub ten.</dd>
+        <dt>Ctrl + Left / Right</dt>
+        <dd>Nudge the selection one subdivision. Add Shift to nudge ten.</dd>
+        <dt>Drag</dt>
+        <dd>Select cues. Drag a selected cue to move the group.</dd>
+        <dt>[ / ]</dt>
+        <dd>Snap onset or release to the grid at the playhead</dd>
+        <dt>S / M</dt>
+        <dd>Split at the playhead / merge selected adjacent cues</dd>
+        <dt>Delete</dt>
+        <dd>Remove the selection</dd>
+        <dt>L</dt>
+        <dd>Loop the selected line</dd>
+        <dt>Click a word</dt>
+        <dd>Select the cue and seek to its start.</dd>
+        <dt>Ctrl + click a cue</dt>
+        <dd>Add or remove one cue. Use Command on macOS.</dd>
+        <dt>Shift + click a cue</dt>
+        <dd>Select a range on the same track.</dd>
+        <dt>Shift + click a timestamp</dt>
+        <dd>Select every cue in the line.</dd>
+        <dt>Ctrl+Z / Ctrl+Shift+Z</dt>
+        <dd>Undo / redo</dd>
+        <dt>Escape</dt>
+        <dd>Clear the selection</dd>
+      </dl>
+      <div class="actions">
+        <button id="help-close" class="ghost" type="button">Close</button>
+      </div>
+    </dialog>
+
+    <script type="module" src="/lyrics/lyrics.js"></script>
+  </body>
+</html>

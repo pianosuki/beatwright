@@ -34,6 +34,11 @@ class BuildHook(BuildHookInterface):
             for path in _web_files(Path(self.root)).generated_assets()
             if not path.is_file()
         ]
+        worker = Path(self.root) / "packages" / "alignment-worker"
+        if not (worker / "worker.py").is_file():
+            raise ValueError("The alignment worker is missing")
+        for source in sorted(worker.glob("*.py")):
+            build_data["force_include"][str(source)] = f"beatwright/_alignment_worker/{source.name}"
         if missing:
             raise ValueError(
                 "Compiled preview assets are missing: "

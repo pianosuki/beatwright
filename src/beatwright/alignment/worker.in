@@ -1,0 +1,7 @@
+numpy==2.5.5
+onnx==1.23.2
+onnxruntime==1.32.0
+sudachidict-small==20261015
+sudachipy==0.7.0
+torch @ https://download.pytorch.org/whl/cpu/torch-2.10.0%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl
+transformers==4.57.6

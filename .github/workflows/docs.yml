@@ -1,0 +1,74 @@
+# Build with MkDocs and publish to GitHub Pages. The MkDocs hook regenerates
+# the reference pages so the site matches the parser.
+name: Docs
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/docs.yml"
+      - ".node-version"
+      - "Makefile"
+      - "package*.json"
+      - "docs/**"
+      - "mkdocs.yml"
+      - "tools/mkdocs_hook.py"
+      - "tools/build_docs.py"
+      - "src/beatwright/**/*.py"
+      - "pyproject.toml"
+      - "uv.lock"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docs
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          version: "0.13.9"
+          cache-python: true
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: make web
+      - run: make site
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+      - name: Check the home page and installation guide
+        env:
+          SITE: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          for path in '' guides/install/; do
+            curl --fail --silent --show-error --location --max-time 20 \
+              --retry 5 --retry-all-errors --retry-delay 10 \
+              "${SITE%/}/$path" -o page.html
+            grep -q 'Beatwright' page.html
+          done

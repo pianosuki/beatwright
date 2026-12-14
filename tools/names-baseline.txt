@@ -1,0 +1,2 @@
+# The checker reads each naming exception as RULE<TAB>PATH.
+# Remove an entry when its path is renamed. A stale entry fails the check.

@@ -1,0 +1,104 @@
+site_name: Beatwright
+site_description: Animate to music in Python and export video or osu! storyboards.
+site_url: https://pianosuki.github.io/beatwright/
+repo_url: https://github.com/pianosuki/beatwright
+repo_name: pianosuki/beatwright
+edit_uri: edit/main/docs/
+docs_dir: docs
+site_dir: site
+strict: true
+
+nav:
+  - Start here: index.md
+  - Guides:
+      - guides/install.md
+      - guides/first-scene.md
+      - guides/beatmap-phrase.md
+      - guides/rulesets.md
+      - guides/map-figures.md
+      - guides/authoring.md
+      - guides/timing-lyrics.md
+      - guides/python-builds.md
+      - guides/preview-and-export.md
+      - guides/audition-in-osu.md
+  - 3D and rendering:
+      - guides/spatial.md
+      - guides/motion-fitting.md
+      - guides/paths.md
+      - guides/projection.md
+      - guides/lighting.md
+      - guides/direct-sprites.md
+  - Agents:
+      - agents/quickstart.md
+      - guides/agentic-workflow.md
+      - guides/optimize.md
+      - guides/troubleshooting.md
+      - agents/cli-contract.md
+  - Reference:
+      - reference/cli.md
+      - reference/author-api.md
+      - reference/build-api.md
+      - reference/lyrics-editor.md
+      - reference/project-files.md
+      - reference/fidelity.md
+      - reference/environment.md
+      - reference/glossary.md
+  - Architecture:
+      - architecture/overview.md
+      - architecture/preview.md
+      - architecture/lyrics-editor.md
+      - architecture/spatial.md
+      - architecture/performance.md
+      - Design decisions:
+          - architecture/adr/index.md
+          - architecture/adr/0001-read-only-preview.md
+          - architecture/adr/0002-revision-history.md
+          - architecture/adr/0003-image-only-timelines.md
+          - architecture/adr/0004-page-identity.md
+          - architecture/adr/0005-playback-track.md
+          - architecture/adr/0006-fidelity-tolerances.md
+          - architecture/adr/0007-timeline-wins.md
+          - architecture/adr/0008-reused-page-trust.md
+          - architecture/adr/0009-connected-paths.md
+          - architecture/adr/0010-automatic-timing.md
+  - Releases:
+      - guides/release-checklist.md
+      - releases/1.0.0.md
+
+theme:
+  name: material
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: blue
+      toggle:
+        icon: material/weather-night
+        name: Switch to the dark theme
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: blue
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to the light theme
+  features:
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+    - search.highlight
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+
+hooks:
+  - tools/mkdocs_hook.py

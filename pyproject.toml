@@ -6,6 +6,7 @@ build-backend = "hatchling.build"
 name = "beatwright"
 dynamic = ["version"]
 description = "Write music-synchronized visuals in Python"
+readme = "README.md"
 keywords = ["osu", "storyboard", "video", "animation", "music"]
 license = "MIT"
 license-files = ["LICENSE"]

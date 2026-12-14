@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "module": "ESNext",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "strict": true,
+    "noEmitOnError": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "verbatimModuleSyntax": true,
+    "rootDir": "web",
+    "outDir": "src/beatwright/preview/web"
+  },
+  "include": ["web/**/*.ts"],
+  "exclude": ["web/lyrics.ts", "web/lyrics-*.ts"]
+}

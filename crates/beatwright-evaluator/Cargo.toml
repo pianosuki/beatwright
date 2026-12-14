@@ -1,0 +1,23 @@
+[package]
+name = "beatwright-evaluator"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+crate-type = ["rlib", "cdylib"]
+
+[features]
+owned-bridge = []
+
+[dependencies]
+miniz_oxide = { path = "../../vendor/miniz_oxide", version = "0.8.9", default-features = false }
+libm.workspace = true
+num-bigint.workspace = true
+num-rational.workspace = true
+num-traits.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true

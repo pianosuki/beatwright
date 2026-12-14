@@ -1,0 +1,164 @@
+[build-system]
+requires = ["hatchling>=1.33,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "beatwright"
+dynamic = ["version"]
+description = "Write music-synchronized visuals in Python"
+keywords = ["osu", "storyboard", "video", "animation", "music"]
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.15"
+dependencies = [
+    "pillow>=13,<14",
+    "regex>=2026.11.19,<2027",
+    "resvg-py==0.5.0",
+    "uharfbuzz>=0.57,<0.58",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.15",
+    "Topic :: Multimedia :: Graphics",
+    "Topic :: Multimedia :: Video",
+    "Typing :: Typed",
+]
+
+[project.optional-dependencies]
+engine = ["beatwright-engine==1.0.0"]
+alignment = ["uv>=0.13,<0.14"]
+editor = ["fastapi>=0.165,<1", "starlette>=1.10,<2", "uvicorn>=0.54,<1"]
+
+[dependency-groups]
+dev = [
+    "coverage>=7.18.0",
+    "fastapi>=0.165,<1",
+    "httpx2>=2.16.2,<3",
+    "mdformat>=1.0.0",
+    "mdformat-gfm>=1.0.0",
+    "mypy==2.4.1",
+    "pytest>=9.2,<10",
+    "ruff==0.17.5",
+    "starlette>=1.10,<2",
+    "uvicorn>=0.54,<1",
+]
+docs = [
+    "mkdocs-material>=9.6,<10",
+]
+
+[project.urls]
+Homepage = "https://github.com/pianosuki/beatwright"
+Repository = "https://github.com/pianosuki/beatwright"
+Issues = "https://github.com/pianosuki/beatwright/issues"
+Changelog = "https://github.com/pianosuki/beatwright/blob/main/CHANGELOG.md"
+
+[tool.uv]
+environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]
+exclude-newer = "P7D"
+
+[tool.uv.sources]
+beatwright-engine = { path = "packages/beatwright-engine" }
+
+[tool.hatch.version]
+path = "Cargo.toml"
+pattern = '(?ms)^\[workspace\.package\]\s*$.*?^version = "(?P<version>[^"]+)"'
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/beatwright"]
+exclude = ["src/beatwright/engine", "**/__pycache__", "*.so"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers"
+filterwarnings = ["error", "ignore::ResourceWarning"]
+tmp_path_retention_policy = "failed"
+tmp_path_retention_count = 1
+markers = [
+    "slow: regenerates the flagship assets or renders full-length output for extended checks and releases",
+    "integration: compiles a project, serves a page or renders a delivery; the pull-request integration tier",
+]
+
+[tool.mypy]
+python_version = "3.15"
+strict = true
+follow_imports = "silent"
+files = [
+    "src/beatwright/__init__.py",
+    "src/beatwright/capabilities.py",
+    "src/beatwright/author",
+    "src/beatwright/model",
+    "src/beatwright/net.py",
+    "src/beatwright/web_files.py",
+    "src/beatwright/adapters.py",
+    "src/beatwright/cli.py",
+    "src/beatwright/build.py",
+    "src/beatwright/frames.py",
+    "src/beatwright/compiler",
+    "src/beatwright/demo",
+    "src/beatwright/exits.py",
+    "src/beatwright/imports",
+    "src/beatwright/lyrics",
+    "src/beatwright/alignment",
+    "src/beatwright/preview",
+    "src/beatwright/project",
+    "src/beatwright/runtime",
+    "src/beatwright/render",
+    "src/beatwright/targets",
+    "tools/build_native.py",
+    "tools/build_example_archive.py",
+    "tools/build_release.py",
+    "tools/check_examples.py",
+    "tools/check_example_api.py",
+    "tools/check_history.py",
+    "tools/check_names.py",
+    "tools/check_python_signatures.py",
+    "tools/check_typing_scope.py",
+    "tools/check_imports.py",
+    "tools/check_release_assets.py",
+    "tools/check_version.py",
+    "tools/make_demo_loop.py",
+    "tools/smoke_wheel.py",
+    "tools/release_artifacts.py",
+    "tools/check_glibc.py",
+    "crates/beatwright-evaluator/tests/fixtures/png-deflate-history/generate.py",
+]
+exclude = ["^src/beatwright/engine/", "^build/"]
+
+# HarfBuzz and the regex engine ship no type information; the renderer treats
+# their return values as opaque handles.
+[[tool.mypy.overrides]]
+module = ["uharfbuzz", "regex", "geomotif", "geomotif.motifs", "geomotif.motifs.tilings", "geomotif.spatial", "geomotif.polytopes", "geomotif.fibrations", "geomotif.knots", "geomotif.surfaces"]
+ignore_missing_imports = true
+
+[tool.ruff]
+target-version = "py315"
+line-length = 100
+src = ["src", "tests", "tools"]
+exclude = ["docs/reference/author-api.md"]
+
+[tool.ruff.lint]
+select = [
+    "E", "W", "F", "I", "UP", "B", "C4", "SIM", "RUF", "ANN",
+    "D100", "D101", "D102", "D103", "D104", "D2", "D3", "D4",
+]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/test_*.py" = ["D100", "D101", "D102", "D103"]
+"tests/conftest.py" = ["D101", "D102", "D103"]
+"tests/test_empress_currents.py" = ["E402"]
+"tests/test_empress_lyrics.py" = ["E402"]
+"tests/test_empress_score.py" = ["E402"]
+"tests/test_history_gate.py" = ["E402"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "lf"

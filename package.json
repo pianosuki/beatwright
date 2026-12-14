@@ -1,0 +1,20 @@
+{
+  "name": "beatwright-web",
+  "description": "Browser preview, playback and lyric editor assets for Beatwright",
+  "private": true,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pianosuki/beatwright.git"
+  },
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "playwright": "1.65.1",
+    "prettier": "3.10.1",
+    "typescript": "7.0.2"
+  },
+  "scripts": {
+    "build": "tsc && tsc -p tsconfig.worker.json"
+  },
+  "type": "module"
+}

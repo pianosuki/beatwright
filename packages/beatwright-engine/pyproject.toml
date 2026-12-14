@@ -1,0 +1,43 @@
+[build-system]
+requires = ["maturin==1.16.0"]
+build-backend = "maturin"
+
+[project]
+name = "beatwright-engine"
+dynamic = ["version"]
+description = "Native renderer for Beatwright"
+readme = "README.md"
+keywords = ["osu", "storyboard", "video", "animation", "music"]
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.15,<3.16"
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.15",
+    "Topic :: Multimedia :: Graphics",
+    "Topic :: Multimedia :: Video",
+]
+
+[project.urls]
+Homepage = "https://github.com/pianosuki/beatwright"
+Repository = "https://github.com/pianosuki/beatwright"
+Issues = "https://github.com/pianosuki/beatwright/issues"
+
+[tool.maturin]
+manifest-path = "../../crates/beatwright-native/Cargo.toml"
+module-name = "beatwright_engine.native"
+python-source = "."
+bindings = "pyo3"
+locked = true
+include = [
+    { path = "beatwright_engine/bundle.json", format = "wheel" },
+    { path = "beatwright_engine/kernel.wasm", format = "wheel" },
+    { path = "beatwright_engine/beatwright-timeline-raster", format = "wheel" },
+    { path = "beatwright_engine/timeline-raster.json", format = "wheel" },
+    { path = "beatwright_engine/build.json", format = "wheel" },
+    { path = "beatwright_engine/notices/**/*", format = "wheel" },
+]

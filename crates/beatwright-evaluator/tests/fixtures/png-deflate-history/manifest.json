@@ -1,0 +1,86 @@
+[
+  {
+    "name": "before_history",
+    "valid": false,
+    "width": 1,
+    "literal_prefix": 0,
+    "match_length": 4,
+    "match_distance": 1,
+    "declared_window": 32768,
+    "stored_prefix": false,
+    "png_sha256": "84ebb9308553559513ec4c1b18bf924abdf5057f213a333c0a1cbe3440343b22",
+    "rgba_sha256": "e3820096cb82366b860b8a4e668453a7aaaf423af03bdf289fa308ea03a79332"
+  },
+  {
+    "name": "before_history_fast",
+    "valid": false,
+    "width": 1000,
+    "literal_prefix": 0,
+    "match_length": 4,
+    "match_distance": 1,
+    "declared_window": 32768,
+    "stored_prefix": false,
+    "png_sha256": "44fecc26bff06cd0f94687d8e0288b778e871189dada0dbf3f4e0187f497215d",
+    "rgba_sha256": "11e0b387f5815ef0953dca29207441472b39ef554d2e4810176ba8c50239834c"
+  },
+  {
+    "name": "over_window",
+    "valid": false,
+    "width": 110,
+    "literal_prefix": 300,
+    "match_length": 31,
+    "match_distance": 257,
+    "declared_window": 256,
+    "stored_prefix": false,
+    "png_sha256": "dd036d6d6273dbf04d26b9aaf8b7f7392f213b65c6dad03ce417a104b0bc42ad",
+    "rgba_sha256": "819d8679893dcc243a74a9123827b50c2b018a250409cff188ad2f34eb05430a"
+  },
+  {
+    "name": "over_window_fast",
+    "valid": false,
+    "width": 1110,
+    "literal_prefix": 300,
+    "match_length": 31,
+    "match_distance": 257,
+    "declared_window": 256,
+    "stored_prefix": false,
+    "png_sha256": "93cc3370846bf86a9cdbd3138596c453ce0e803e01e774a9a042b5474372ed25",
+    "rgba_sha256": "f6a5af392097236c571b67c1871d7158b103427393687f31142ebdc07a1a50e4"
+  },
+  {
+    "name": "small_window_fast",
+    "valid": true,
+    "width": 1110,
+    "literal_prefix": 300,
+    "match_length": 31,
+    "match_distance": 256,
+    "declared_window": 256,
+    "stored_prefix": false,
+    "png_sha256": "eac6ad858b0bd7852a808481125ca951abff60231ff0ffb8a78275ca256d4f1f",
+    "rgba_sha256": "fede5fb9ebfa282359557f252f22ed62d1d3581ee34c2c58ddb401155e66154d"
+  },
+  {
+    "name": "small_window",
+    "valid": true,
+    "width": 110,
+    "literal_prefix": 300,
+    "match_length": 31,
+    "match_distance": 256,
+    "declared_window": 256,
+    "stored_prefix": false,
+    "png_sha256": "2c517d15149b65807cf830d5f5644930c0c6a6cb500f95145ac5306ba5f3ce78",
+    "rgba_sha256": "2de492ef346a84b12a093fc0928cd10a82588c6ba8a0de917f6e15145769631f"
+  },
+  {
+    "name": "dictionary_wrap",
+    "valid": true,
+    "width": 11000,
+    "literal_prefix": 32768,
+    "match_length": 233,
+    "match_distance": 32768,
+    "declared_window": 32768,
+    "stored_prefix": true,
+    "png_sha256": "b972c7e90e43b863eaccbaec60ec5c70b574290aab4870b385cbb01fda4b5203",
+    "rgba_sha256": "94d898c8a7126ee1d1cc58869b35563e84868bacd89771169b7c983315df8ebb"
+  }
+]

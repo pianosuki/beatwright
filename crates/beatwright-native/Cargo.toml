@@ -1,0 +1,20 @@
+[package]
+name = "beatwright-native"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+name = "beatwright_native"
+crate-type = ["cdylib"]
+
+[features]
+diagnostic-barrier = []
+
+[dependencies]
+beatwright-evaluator = { path = "../beatwright-evaluator" }
+libm.workspace = true
+pyo3.workspace = true
+sha2.workspace = true

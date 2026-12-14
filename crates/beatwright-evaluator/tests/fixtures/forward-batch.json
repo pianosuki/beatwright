@@ -1,0 +1,1 @@
+{"format":"beatwright.exact_batch","outputs":["out"],"queries":[{"kind":"global","side":null,"time":{"denominator":"3","numerator":"1208925819614629174706173"}},{"kind":"global","side":null,"time":{"denominator":"3","numerator":"1208925819614629174706176"}}],"version":1}

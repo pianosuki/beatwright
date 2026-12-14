@@ -1,0 +1,127 @@
+:root {
+  color-scheme: dark;
+  background: #101013;
+  color: #f3f3f6;
+  font: 16px/1.55 system-ui, sans-serif;
+}
+body {
+  width: min(100% - 36px, 1040px);
+  margin: 3em auto;
+}
+* {
+  box-sizing: border-box;
+}
+h1 {
+  font-weight: 550;
+  font-size: clamp(2rem, 5vw, 3.8rem);
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+  overflow-wrap: anywhere;
+  max-width: 28ch;
+}
+h2 {
+  margin: 2em 0 0.5em;
+  letter-spacing: -0.03em;
+  font-weight: 510;
+}
+p,
+small {
+  color: #b0b1bc;
+  overflow-wrap: anywhere;
+}
+a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+nav,
+header,
+figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+header,
+table,
+figcaption {
+  font: 0.91rem/1.55 ui-monospace, monospace;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.metrics {
+  overflow-x: auto;
+}
+td,
+th {
+  white-space: nowrap;
+  border-bottom: 1px solid #34343a;
+  padding: 0.7em;
+  text-align: right;
+}
+td:first-child,
+th:first-child {
+  text-align: left;
+  padding-left: 0;
+}
+th {
+  color: #b2b2bf;
+  font-weight: 450;
+}
+strong,
+.fail {
+  color: #ffaaa7;
+}
+nav {
+  position: sticky;
+  top: 0;
+  background: #101013;
+  padding: 0.6em 0;
+  border-bottom: 1px solid #464650;
+}
+label {
+  padding: 0.4em clamp(0.2em, 2vw, 1em);
+  cursor: pointer;
+}
+label:has(input:checked) {
+  background: #eeeeef;
+  color: #111;
+}
+input {
+  margin: 0 0.35em 0 0;
+  accent-color: #3c3c43;
+}
+figure {
+  margin: 3em 0;
+  scroll-margin-top: 6em;
+}
+figcaption {
+  overflow-wrap: anywhere;
+  margin-bottom: 0.7em;
+}
+img {
+  width: 100%;
+  display: block;
+  margin: auto;
+  height: auto;
+}
+.candidate,
+.difference,
+body:has(#candidate:checked) .baseline,
+body:has(#difference:checked) .baseline {
+  display: none;
+}
+body:has(#candidate:checked) .candidate,
+body:has(#difference:checked) .difference {
+  display: block;
+}
+@media (max-width: 490px) {
+  label {
+    font-size: 0.8rem;
+  }
+  nav {
+    gap: 2px;
+  }
+}

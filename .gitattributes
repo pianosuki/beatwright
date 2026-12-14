@@ -1,0 +1,19 @@
+* text=auto eol=lf
+
+*.py text diff=python
+*.rs text diff=rust
+*.md text
+*.png binary
+*.jpg binary
+*.otf binary
+*.ttf binary
+*.so binary
+*.wasm binary
+*.osb binary
+*.zip binary
+*.rgba binary
+*.zlib binary
+
+# These files have published SHA-256 digests. Keep their original CRLF bytes.
+examples/the-empress/template/data/*.csv -text whitespace=cr-at-eol
+examples/the-empress/template/fonts/metalmania/OFL.txt -text whitespace=cr-at-eol

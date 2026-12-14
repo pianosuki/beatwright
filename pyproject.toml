@@ -37,6 +37,7 @@ editor = ["fastapi>=0.165,<1", "starlette>=1.10,<2", "uvicorn>=0.54,<1"]
 dev = [
     "coverage>=7.18.0",
     "fastapi>=0.165,<1",
+    "geomotif==1.4.0",
     "httpx2>=2.16.2,<3",
     "mdformat>=1.0.0",
     "mdformat-gfm>=1.0.0",
@@ -62,6 +63,8 @@ Changelog = "https://github.com/pianosuki/beatwright/blob/main/CHANGELOG.md"
 [tool.uv]
 environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]
 exclude-newer = "P7D"
+# Pin the reviewed Geomotif wheel for the example tests during its first week.
+exclude-newer-package = { geomotif = "2026-12-13T19:00:00Z" }
 
 [tool.uv.sources]
 beatwright-engine = { path = "packages/beatwright-engine" }

@@ -12,6 +12,9 @@ supported-markers = [
 exclude-newer = "0001-01-01T00:00:00Z" # This has no effect and is included for backwards compatibility when using relative exclude-newer values.
 exclude-newer-span = "P7D"
 
+[options.exclude-newer-package]
+geomotif = "2026-12-13T19:00:00Z"
+
 [[package]]
 name = "annotated-doc"
 version = "0.0.7"
@@ -105,6 +108,7 @@ engine = [
 dev = [
     { name = "coverage" },
     { name = "fastapi" },
+    { name = "geomotif" },
     { name = "httpx2" },
     { name = "mdformat" },
     { name = "mdformat-gfm" },
@@ -136,6 +140,7 @@ provides-extras = ["alignment", "editor", "engine"]
 dev = [
     { name = "coverage", specifier = ">=7.18.0" },
     { name = "fastapi", specifier = ">=0.165,<1" },
+    { name = "geomotif", specifier = "==1.4.0" },
     { name = "httpx2", specifier = ">=2.16.2,<3" },
     { name = "mdformat", specifier = ">=1.0.0" },
     { name = "mdformat-gfm", specifier = ">=1.0.0" },
@@ -222,6 +227,15 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/27/f9/e7820ef181026fea100bde02d811445bf8e883362d7092b6928767147056/fastapi-0.165.0.tar.gz", hash = "sha256:dd94d4128319c1e1d50535ab023ab698f850a4d2822f0e181747b46f4ff3c0ab", size = 557984, upload-time = "2026-11-18T19:15:37.076Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/c4/c1/3b74c030262a1b38b1fee180f80b4007bbc11c9ac12028cb18c7bcecaec9/fastapi-0.165.0-py3-none-any.whl", hash = "sha256:896f48462042bb4f162147eb8fac7e858753dc1f486765709baf105d70e4fc5b", size = 159475, upload-time = "2026-11-18T19:15:35.345Z" },
+]
+
+[[package]]
+name = "geomotif"
+version = "1.4.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/26/3f/a40545e4831165f33590f47e5fca4afd34cc3cf42b803827ba4ba3e0769d/geomotif-1.4.0.tar.gz", hash = "sha256:3bcf2d188ec20fcdc9d58b769fb334decdd2e43f1ccf4e3ecdfd2311f23c4636", size = 957325, upload-time = "2026-12-13T18:54:22.144Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/e3/84/364ee9ba92eb67bd0ef0c8dfc235fa89c32390d0f6f7adb60d82829d102a/geomotif-1.4.0-py3-none-any.whl", hash = "sha256:377d18fcfbcea6819538775004cf65fc65f265bf40447cb022372693afbe6c23", size = 300260, upload-time = "2026-12-13T18:54:20.604Z" },
 ]
 
 [[package]]

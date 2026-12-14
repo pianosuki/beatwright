@@ -2,9 +2,14 @@ from __future__ import annotations
 
 import hashlib
 import json
+import sys
+from collections import Counter
+from importlib import import_module
 from pathlib import Path
+from struct import pack
 
 import pytest
+from PIL import Image
 
 from beatwright.targets.osu import stream as sprite_io
 from beatwright.targets.osu.labels import read_labels
@@ -140,3 +145,72 @@ def test_read_labels_validates_storyboard_identity_and_input_budget(tmp_path: Pa
     path.write_bytes(b" " * 4096)
     with pytest.raises(ValueError, match="JSON input exceeds"):
         read_labels(path, _SHA256, 1)
+
+
+def test_edge_cli_labels_match_feature_report(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    example = Path(__file__).resolve().parents[1] / "examples/edge-of-the-world"
+    monkeypatch.syspath_prepend(str(example))
+    recipe = import_module("storyboard.__main__")
+    dot = recipe.shots.SOURCES.index("dot")
+
+    def frame(time: int, *, reed_height: float) -> bytes:
+        keys = [50_100_000, 30_032_000]
+        if time == 10:
+            keys.append(10_000_001)
+        return b"".join(pack("<II8d", key, dot, 6.28, 60, 40, 15, 15, 0, 1, 0) for key in keys)
+
+    png = tmp_path / "dot.png"
+    with Image.new("RGBA", (10, 10), "white") as image:
+        image.save(png)
+        rgba = hashlib.sha256(image.tobytes()).hexdigest()
+
+    def textures(folder: Path) -> None:
+        folder.mkdir()
+        (folder / "dot.png").write_bytes(png.read_bytes())
+
+    reference = {
+        "storyboard": {"sha256": _SHA256},
+        "textures": {
+            "dot.png": {
+                "size": [10, 10],
+                "sha256": hashlib.sha256(png.read_bytes()).hexdigest(),
+                "rgba_sha256": rgba,
+            }
+        },
+    }
+    reference_path = tmp_path / "reference.json"
+    reference_path.write_text(json.dumps(reference), encoding="utf-8")
+    monkeypatch.setattr(recipe, "__file__", str(tmp_path / "__main__.py"))
+    monkeypatch.setattr(recipe, "read_rhythm", lambda _path: None)
+    monkeypatch.setattr(recipe, "reference_shot", lambda _rhythm: None)
+    monkeypatch.setattr(recipe.shots, "times", lambda _rhythm: (10, 30))
+    monkeypatch.setattr(recipe.shots, "frame", frame)
+    monkeypatch.setattr(recipe.textures, "build", textures)
+
+    plain, tagged = tmp_path / "plain", tmp_path / "tagged"
+    beatmap = tmp_path / "unused.osu"
+    initial = recipe.build(plain, beatmap)
+    reference["storyboard"]["sha256"] = initial["profile"]["sha256"]
+    reference_path.write_text(json.dumps(reference), encoding="utf-8")
+    monkeypatch.setattr(
+        sys, "argv", ["storyboard", str(tagged), "--map", str(beatmap), "--labels", "--verify"]
+    )
+    recipe.main()
+
+    assert {path.name for path in plain.iterdir()} == {"package", "report.json"}
+    assert {path.name for path in tagged.iterdir()} == {"package", "report.json", "labels.json"}
+    board = tagged / "package" / initial["filename"]
+    assert board.read_bytes() == (plain / "package" / board.name).read_bytes()
+    report = json.loads((tagged / "report.json").read_text(encoding="utf-8"))
+    assert report["same_delivery"] is True
+    labels = read_labels(
+        tagged / "labels.json", report["profile"]["sha256"], report["profile"]["sprites"]
+    )
+    assert (
+        Counter(label for label in labels if label is not None)
+        == {key: group["sprites"] for key, group in report["features"].items() if group["sprites"]}
+        == {"city / masonry": 1, "pools and river / guide": 1}
+    )
+    assert report["features"]["sky / other"]["sprites"] == 0

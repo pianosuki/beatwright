@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "command": "profile-delivery",
+  "ok": true,
+  "data": {
+    "source_bytes": 45808596,
+    "sha256": "5145154bcc5d9b8c9fb66d8c7eba14d63fe2c564cf29ec8c493147c1437be55c",
+    "sprites": 65190,
+    "commands": 1190616,
+    "segments": 1190616,
+    "peak_sprites": {
+      "value": 3047,
+      "at_ms": 289824
+    },
+    "peak_live_commands": {
+      "value": 96471,
+      "at_ms": 289824
+    },
+    "peak_command_starts": {
+      "value": 32117,
+      "at_ms": 137000
+    }
+  }
+}

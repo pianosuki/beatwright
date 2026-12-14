@@ -1,0 +1,51 @@
+/* Beat-grid ticks shared by the preview and lyric editor. */
+
+.tick {
+  position: absolute;
+  bottom: 0;
+  width: 1px;
+  height: 7px;
+  background: var(--grid-sub);
+}
+.tick.beat {
+  height: 12px;
+  background: var(--grid-beat);
+}
+.tick.bar {
+  height: 26px;
+  width: 2px;
+  background: var(--grid-bar);
+}
+.tick.half {
+  height: 9px;
+  background: var(--grid-half);
+}
+.tick.quarter {
+  height: 6px;
+  background: var(--grid-quarter);
+}
+.tick.eighth {
+  height: 6px;
+  background: var(--grid-eighth);
+}
+.tick.sixteenth {
+  height: 5px;
+  background: var(--grid-sixteenth);
+}
+.tick.triplet {
+  height: 9px;
+  background: var(--grid-triplet);
+}
+.tick.triplet-sub {
+  height: 6px;
+  background: var(--grid-sixteenth);
+}
+.tick-label {
+  position: absolute;
+  top: 0;
+  left: 5px;
+  color: var(--muted);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Beatwright Preview</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/preview/tokens.css" />
+    <link rel="stylesheet" href="/preview/grid.css" />
+    <link rel="stylesheet" href="/preview/transport.css" />
+    <link rel="stylesheet" href="/preview/app-header.css" />
+    <link rel="stylesheet" href="/preview/preview.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="brand">
+        <h1>Beatwright</h1>
+        <span class="mode">Preview</span>
+        <span id="project-name">Opening project…</span>
+      </div>
+      <div class="header-status">
+        <span id="tempo" class="tempo" hidden></span>
+        <span id="player-mode"></span>
+      </div>
+      <div class="header-actions">
+        <button id="fullscreen" type="button" aria-label="Enter fullscreen">
+          Fullscreen
+        </button>
+      </div>
+    </header>
+    <main>
+      <div id="stage-area" class="stage-area">
+        <div id="stage" role="img" aria-label="Scene preview"></div>
+        <div class="preview-status">
+          <p id="connection" role="status">Loading scenes…</p>
+        </div>
+      </div>
+      <section class="player-timeline" aria-label="Playback">
+        <div id="transport"></div>
+        <div
+          id="timeline"
+          class="timeline"
+          role="slider"
+          tabindex="0"
+          aria-label="Beat timeline"
+          aria-valuemin="0"
+          aria-valuemax="120000"
+          aria-valuenow="0"
+          aria-describedby="timeline-help"
+        >
+          <div id="ticks" class="ticks" aria-hidden="true"></div>
+          <div class="playhead" aria-hidden="true"></div>
+        </div>
+        <div class="song-overview">
+          <input
+            id="seek"
+            aria-label="Song overview"
+            type="range"
+            min="0"
+            max="120000"
+            step="1"
+            value="0"
+          />
+        </div>
+        <p id="timeline-help">
+          Click or drag to seek. Scroll or press an arrow key to step on the
+          beat grid. Alt + scroll zooms. Ctrl + scroll changes the grid
+          subdivision.
+        </p>
+      </section>
+      <audio id="audio" preload="metadata"></audio>
+    </main>
+    <script type="module" src="/preview/preview.js"></script>
+  </body>
+</html>

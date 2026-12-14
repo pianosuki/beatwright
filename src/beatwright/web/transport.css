@@ -1,0 +1,123 @@
+/* Transport bar shared by the preview and lyric editor. */
+
+.transport {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(180deg, #1b2430, #141b24);
+  font-size: var(--text-sm);
+  flex-wrap: wrap;
+}
+.transport label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--muted);
+}
+.transport select,
+.transport input {
+  background: #0d1219;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 2px 5px;
+}
+.transport .play {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  border: 0;
+  border-radius: 9px;
+  padding: 0;
+  font-size: 17px;
+  background: var(--accent);
+  color: #112131;
+  box-shadow: 0 2px 10px color-mix(in srgb, var(--accent) 20%, transparent);
+}
+.transport .play:hover {
+  border-color: var(--accent);
+}
+.transport .ghost[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: #fff;
+  background: #1a2a3a;
+}
+.timecode {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-variant-numeric: tabular-nums;
+}
+#time {
+  min-width: 5.9ch;
+  font-size: var(--text-lg);
+  color: #fff;
+}
+#duration {
+  color: var(--muted);
+}
+.transport .volume input {
+  width: 90px;
+}
+.transport .hint {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+
+@media (max-width: 720px) {
+  .transport {
+    padding: 4px 8px;
+    gap: 6px;
+  }
+}
+
+.select-control {
+  position: relative;
+  display: inline-flex;
+}
+.select-button {
+  background: #0d1219;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 2px 5px;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.select-menu {
+  position: fixed;
+  z-index: 50;
+  min-width: 100%;
+  display: grid;
+  padding: 4px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--panel-2);
+  box-shadow: 0 8px 24px #0008;
+}
+.select-menu[hidden] {
+  display: none;
+}
+.select-option {
+  border: 0;
+  border-radius: 4px;
+  padding: 3px 8px;
+  background: transparent;
+  color: var(--text-2);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.select-option:hover,
+.select-option[aria-selected="true"] {
+  background: #1a2a3a;
+  color: var(--text);
+}
+.select-option:focus {
+  outline: 1px solid var(--accent);
+  outline-offset: -1px;
+  background: #1a2a3a;
+  color: var(--text);
+}

@@ -1,0 +1,28 @@
+section_id,start_ms,end_ms,start_time,end_time,start_map_bar,duration_map_beats,label,notes,evidence
+S01,0,12421,00:00.000,00:12.421,file start,partial,Opening intro,No supplied lead lyrics. Instrumentation has not been manually classified.,file start / mapper rhythm
+S02,12421,14199,00:12.421,00:14.199,15,8.0,Intro pickup / map entry,First spinner 12421–14088; timing-point volume ramp into 14199.,map evidence
+S03,14199,28421,00:14.199,00:28.421,17,64.0,Instrumental opening A,First apple slider-art anchor at 14199; no lead lyric line here.,bookmark + alignment
+S04,28421,42643,00:28.421,00:42.643,33,64.0,Instrumental opening B,Second 16-map-bar instrumental block before first chorus.,bookmark + alignment
+S05,42643,56865,00:42.643,00:56.865,49,64.0,Chorus 1 — first,Set me free… / Save my glory… / Drink my blood… / With the oath…,bookmark + lyric alignment
+S06,56865,71088,00:56.865,01:11.088,65,64.0,Verse 1,I am the wings… through Now my days are gone.,bookmark + lyric alignment
+S07,71088,85310,01:11.088,01:25.310,81,64.0,Chorus 1 — reprise,Same four lyric lines; second occurrence.,bookmark + lyric alignment
+S08,85310,99532,01:25.310,01:39.532,97,64.0,Verse 2 — rapid statements,Fatal strike / unseen string / absolution / fallen vampire. Allow vocal pickups before the boundary.,bookmark + lyric alignment
+S09,99532,115532,01:39.532,01:55.532,113,72.0,Verse 2 — declamatory extension,"Mow down… / Before, I kill, myself. 18 map bars, not 16.",bookmark + lyric alignment
+S10,115532,129754,01:55.532,02:09.754,131,64.0,Chorus 2 — first,Sharpen senses… / And raise the wrath… / Wake me up… / I shall bring…,bookmark + lyric alignment
+S11,129754,136865,02:09.754,02:16.865,147,32.0,Bridge 1 — scream passage,Separate generic held scream; not the word Never. Exact vocal envelope remains estimated.,mapper clarification + grid
+S12,136865,143976,02:16.865,02:23.976,155,32.0,Bridge 1 — lyrics,Never ending pain / Traps them in dismay / Thousand flames turned into blade.,mapper approximate onset + alignment + grid
+S13,143976,158199,02:23.976,02:38.199,163,64.0,Verse 3 — rapid statements,Outcast / eternal / void / disease / hollowed EMPRESS / disconnection.,bookmark + lyric alignment
+S14,158199,174199,02:38.199,02:54.199,179,72.0,Verse 3 — declamatory extension,Tear down the crown… / For my sake / I shall bring the end. 18 map bars.,bookmark + lyric alignment
+S15,174199,188421,02:54.199,03:08.421,197,64.0,Solo — single lead,Compound/triplet phrasing; first phase of escalation.,mapper brief + bookmark
+S16,188421,193754,03:08.421,03:13.754,213,24.0,Solo — double-lead buildup,Second lead enters; independently timed Solo2_Chords events begin.,mapper brief + bookmark + sample events
+S17,193754,195532,03:13.754,03:15.532,219,8.0,Solo — first apex,Mapper-designated crescendo peak at 193754.,mapper brief + sample event
+S18,195532,202643,03:15.532,03:22.643,221,32.0,Solo — suspension / long notes,Release from dense phrasing into sustained notes.,mapper brief + sample event
+S19,202643,207976,03:22.643,03:27.976,229,24.0,Solo — ascending buildup,Low-to-high constant-eighth-note build.,mapper brief + bookmark + sample event
+S20,207976,209754,03:27.976,03:29.754,235,8.0,Solo — gates-of-hell impact,Largest planned structural impact; independent of jump coordinates.,mapper brief + sample event
+S21,209754,216865,03:29.754,03:36.865,237,32.0,Solo — landing / aftermath,Long notes and sustained phrasing lead into Chorus 2.,mapper brief + sample events + next bookmark
+S22,216865,231088,03:36.865,03:51.088,245,64.0,Chorus 2 — post-solo,"Sharpen senses… returns; this is Chorus 2, not Chorus 1.",bookmark + lyric alignment
+S23,231088,238199,03:51.088,03:58.199,261,32.0,Bridge 2 — scream passage,Separate generic held scream; not the word Never.,mapper clarification + grid
+S24,238199,245310,03:58.199,04:05.310,269,32.0,Bridge 2 — lyrics,Never ending pain / Traps them in dismay / Soon the heavens shall fall down.,mapper approximate onset + alignment + grid
+S25,245310,259532,04:05.310,04:19.532,277,64.0,Chorus 1 — final A,270-BPM map phase resets; Kiai begins. Full first final chorus.,bookmark + red point + lyric alignment
+S26,259532,273754,04:19.532,04:33.754,293,64.0,Chorus 1 — final B,Another complete chorus beyond the last hit object. Keep storyboard and lyrics running.,bookmark + lyric alignment; end inferred on grid
+S27,273754,275532,04:33.754,04:35.532,309,8.0,Closing tail,Proposed post-chorus tail to last grid cue. OGG itself ends 4.667 ms later.,grid inference + file duration; review tail boundary

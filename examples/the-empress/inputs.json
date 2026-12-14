@@ -1,0 +1,33 @@
+{
+ "audio": {
+  "bytes": 6950411,
+  "filename": "empress.ogg",
+  "sha256": "224cb05eb4fe1f74ba20efda0ea646dd56f9d1d77d1d5164bc4c296bec1f2768"
+ },
+ "files": {
+  "artwork/backdrop.jpg": "823e46b8893810c43b2abd206762e46096213abf10398a3c1dc45d0b4096cf9d",
+  "artwork/chain_link_purple.png": "3d5444d4fa889ee33fa5db10748c5b410280c2e131e7cdfd3a3e26d8a5c8d823",
+  "artwork/chain_link_red.png": "239e4371567dd03b2adb6fb9471e789777f827d929a59850daba1cf76cdbc017",
+  "artwork/eyes.png": "c4be27970119b5e49c02525240d22090147962e4a8d4561b97e4911750ac4e98",
+  "artwork/eyes_and_mouth.png": "42f03f3cc20028cb4e31b74e3d0767480d997dde9997b772459dcf30ba3f24f8",
+  "artwork/flandre.png": "baf896c5a4a8b050555fb78c0c77f6fc4974875cb348048d8a0c9b2d5d883115",
+  "artwork/in_the_darkness.png": "31856436101ea18e0496e1d3325da8cca0cb1e4f0fdc351aff829b3b2d02b99f",
+  "artwork/vignette.png": "4f3d1a1070226ffdf96f9bce4fd0e47998b1f4b416b8c39465fd88410ce0d3da",
+  "artwork/wing_l.png": "977859bbf3b008523b6a15cdc4e2e0fc2163d0cf93e532d8f6a2fa5ed67f448c",
+  "artwork/wing_r.png": "e22bb6ae5a54b800bfd42485ca9ec12fea1d726dc9984cbbdf1b7195b48ef596",
+  "template/data/character.json": "f17a202aac7489255ef3244d1fb85d2db007faa3f208725204a18920e53ca504",
+  "template/data/lyric_cues.csv": "45e7b1d65eb2fa5a359b31e3f953f3988ef153238814f9643080978df2cbba5b",
+  "template/data/lyric_phrases.csv": "f4a28c92b2a0c37df0e2eb56058c4537daa7ac063776d379cec2748906977c09",
+  "template/data/lyrics_final.txt": "cc982a430571047e7b19caa438d677b1dfa384de35a7f0919586a42c41726d2a",
+  "template/data/map-anchors.json": "39df28d14fe36e75bfdf068c4cfa3c7dc9f8e27237b936f13f89d7961f7ad72e",
+  "template/data/sections.csv": "b9307e9ee0de7772ae439e5410711859ed31f749d78021b4002e05b5544fb0bd",
+  "template/data/solo.json": "96e69dac8d4a3b438e61e5d4b742dd2f03d9b8841d06e971906f7393c0e13844",
+  "template/data/solo_chord_events.csv": "093c19300b01fb212b5f0a0b88a63fe737fcf171942c52308d285e77a0fe647d",
+  "template/fonts/cinzeldecorative/CinzelDecorative-Black.ttf": "a6c1eb3e228f639a98aafd8a8e8a035582dd50ad5f8a84e9dcbc8664e7457114",
+  "template/fonts/cinzeldecorative/CinzelDecorative-Bold.ttf": "e854e68a388aa50d742a4415c1ae5c17a617ef7956c95a70021d0a4a44f20518",
+  "template/fonts/cinzeldecorative/OFL.txt": "1e5d6660366ddcfca4f2fc10e2acfba9fa4d97d40aec80d7dbfd41d730a420ae",
+  "template/fonts/metalmania/MetalMania-Regular.ttf": "4b95f0e55b291990c26a7b68818b20c1b728a8be05a34982b7bb4736c46c19ea",
+  "template/fonts/metalmania/OFL.txt": "4e66943af352059c059dd658774f25fbc831f1ad478f9f0890c06ecc2dd324c7"
+ },
+ "schema_version": 1
+}

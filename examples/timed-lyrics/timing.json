@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "phrases": [
+    [
+      { "text": "夜明け", "onset_ms": 100, "release_ms": 570 },
+      { "text": "まで", "onset_ms": 620, "release_ms": 1200 }
+    ]
+  ]
+}
